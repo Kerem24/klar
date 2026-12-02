@@ -1,19 +1,11 @@
 import "./styles.css"
+import Todo from "./modules/class";
+// new Todo(title, description, priority)
 
 const inboxBtn = document.querySelector(".inbox-btn");
 const addTaskBtn = document.querySelector(".add-task-btn");
 const addProjectBtn = document.querySelector(".add-project-btn");
 
-
-class Todo {
-    constructor(title, description, priority) {
-        this.title = title;
-        this.description = description;
-        this.priority = priority;
-    }
-}
-
-// const exampleTodo = new Todo("Sleep", "You need to sleep for at least 8 hours!", "high");
 
 const projectsSection = document.querySelector("#projects");
 
