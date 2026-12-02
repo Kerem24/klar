@@ -9,6 +9,13 @@ const addProjectBtn = document.querySelector(".add-project-btn");
 
 const projectsSection = document.querySelector("#projects");
 
+// default project
+const defaultProject = document.createElement("div");
+defaultProject.textContent = "My Project";
+defaultProject.classList.add("project");
+projectsSection.appendChild(defaultProject);
+
+
 addProjectBtn.addEventListener("click", (e) => {
     e.preventDefault();
 
