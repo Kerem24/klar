@@ -1,3 +1,5 @@
+import Todo from "./todoClass";
+
 function addProject() {
     // adding the project
     const projects = document.querySelector("#projects");
@@ -22,6 +24,9 @@ function addProject() {
         newProject.textContent = input.value;
         newProject.classList.add("project");
         projects.appendChild(newProject)
+
+        const project = new Todo(input.value)
+        console.log("New Project has been added:", project);
 
         form.reset();
         modal.close();
