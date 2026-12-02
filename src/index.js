@@ -1,6 +1,8 @@
 import "./styles.css"
-import Todo from "./modules/class";
+import Todo from "./modules/todoClass";
 // new Todo(title, description, priority)
+
+import renderDefaultProject from "./modules/renderDefaultProject";
 
 const inboxBtn = document.querySelector(".inbox-btn");
 const addTaskBtn = document.querySelector(".add-task-btn");
