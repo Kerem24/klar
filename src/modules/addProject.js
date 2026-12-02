@@ -1,7 +1,8 @@
 import Project from "./projectClass";
+import renderProject, { projectsMap, displayProjectView } from "./renderProject";
+import { inboxProject } from "./renderInbox";
 
 function addProject() {
-    // adding the project
     const projects = document.querySelector("#projects");
     const addProjectBtn = document.querySelector(".add-project-btn");
     const modal = document.querySelector("#projects-modal");
@@ -23,18 +24,37 @@ function addProject() {
     form.addEventListener("submit", e => {
         e.preventDefault();
 
-        const newProject = document.createElement("div");
-        newProject.textContent = name.value;
-        newProject.classList.add("project");
-        projects.appendChild(newProject)
-
         const project = new Project(name.value, description.value, priority.value);
-        console.log("New Project has been added:", project);
+        projectsMap.set(project.id, project);
+
+        const newProject = document.createElement("div");
+        newProject.classList.add("project");
+        newProject.id = project.id;
+
+        const projectTitle = document.createElement("span");
+        projectTitle.textContent = project.title;
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.classList.add("delete-project-btn");
+        deleteBtn.innerHTML = "&times;";
+        deleteBtn.title = "Delete Project";
+
+        deleteBtn.addEventListener("click", (event) => {
+            event.stopPropagation();
+            projectsMap.delete(project.id);
+            newProject.remove();
+            displayProjectView(inboxProject);
+        });
+
+        newProject.append(projectTitle, deleteBtn);
+        projects.appendChild(newProject);
+
+        renderProject();
+        displayProjectView(project);
 
         form.reset();
         modal.close();
     });
-
 }
 
 export default addProject;
