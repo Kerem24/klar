@@ -31,8 +31,14 @@
 <dialog id="projects-modal">
 
     <form id="project-form">
-        <h3>Add New Project</h3>
+        <h3>New Project</h3>
         <input type="text" id="project-name-input" placeholder="Enter project name..." required />
+        <input type="text" id="project-description-input" placeholder="Enter Project Description..." required />
+        <select name="priority" id="project-priority-select" required>
+            <option value="high">HIGH</option>
+            <option value="medium" selected>MEDIUM</option>
+            <option value="low">LOW</option>
+        </select>
 
         <div class="modal-buttons">
             <button type="button" id="cancel-btn">Cancel</button>
