@@ -1,4 +1,4 @@
-import Todo from "./todoClass";
+import Project from "./projectClass";
 
 function addProject() {
     // adding the project
@@ -25,7 +25,7 @@ function addProject() {
         newProject.classList.add("project");
         projects.appendChild(newProject)
 
-        const project = new Todo(input.value)
+        const project = new Project(input.value)
         console.log("New Project has been added:", project);
 
         form.reset();

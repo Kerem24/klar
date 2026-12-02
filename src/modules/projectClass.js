@@ -1,4 +1,4 @@
-class Todo {
+class Project {
     #id;
     constructor(title, description, priority) {
         this.title = title;
@@ -13,4 +13,4 @@ class Todo {
     }
 }
 
-export default Todo;
+export default Project;
